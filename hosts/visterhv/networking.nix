@@ -1,6 +1,5 @@
 {
   lib,
-  pkgs,
   username,
   ...
 }:
@@ -13,7 +12,7 @@
 
     firewall = {
       allowedUDPPorts = [ 5353 ];
-      trustedInterfaces = [ "ve-+" ];
+      trustedInterfaces = [ "ve-*" ];
 
       extraInputRules =
         let
@@ -30,7 +29,7 @@
 
     nat = {
       enable = true;
-      internalInterfaces = [ "ve-+" ];
+      internalInterfaces = [ "ve-*" ];
     };
 
     wg-quick.interfaces.wg0 = {
