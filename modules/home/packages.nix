@@ -2,13 +2,14 @@
 
 {
   home.packages = with pkgs; [
+    _7zip-zstd
     android-tools
     duf
     dust
     fastfetch
     fd
     jq
-    ouch
+    unar
     ripgrep
     trash-cli
     tree

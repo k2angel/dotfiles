@@ -43,7 +43,6 @@
       seeker
       slsk-batchdl
       tdl
-      unar
       xnviewmp
     ]
     ++ lib.optionals (!isNixOS) [
