@@ -41,13 +41,20 @@
   systemd.network = {
     enable = true;
 
-    networks."25-wireless" = {
-      name = "wlan0";
-      dhcpV4Config.UseDNS = false;
+    networks = {
+      "10-ve-unmanaged" = {
+        name = "ve-*";
+        linkConfig.Unmanaged = true;
+      };
 
-      networkConfig = {
-        DHCP = true;
-        MulticastDNS = true;
+      "25-wireless" = {
+        name = "wlan0";
+        dhcpV4Config.UseDNS = false;
+
+        networkConfig = {
+          DHCP = true;
+          MulticastDNS = true;
+        };
       };
     };
   };
