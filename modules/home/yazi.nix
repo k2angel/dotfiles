@@ -3,13 +3,6 @@
 {
   programs.yazi = {
     enable = true;
-    shellWrapperName = "y";
-
-    # initLua = ''
-    #   require("full-border"):setup({
-    #     type = ui.Border.PLAIN,
-    #   })
-    # '';
 
     flavors = {
       base16 = pkgs.fetchFromGitHub {
@@ -21,16 +14,24 @@
     };
 
     plugins = with pkgs.yaziPlugins; {
-      # full-border = full-border;
-      ouch = ouch;
+      compress = compress.overrideAttrs (
+        final: prev: {
+          src = pkgs.fetchFromGitHub {
+            owner = "boydaihungst";
+            repo = "compress.yazi";
+            rev = "443a71f524c50c28ceadc7b1ba12395ba18ba199";
+            hash = "sha256-GUZDTmAe8Ur47ko3KR6jQekOKIs+qNVe3yIqqkw6S5g=";
+          };
+        }
+      );
     };
 
     keymap = {
       mgr.prepend_keymap = [
         {
-          run = "plugin ouch";
+          run = "plugin compress";
           on = [ "C" ];
-          desc = "Compress with ouch";
+          desc = "Archive selected files";
         }
       ];
     };
