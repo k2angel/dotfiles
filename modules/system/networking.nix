@@ -9,25 +9,30 @@
   networking = {
     hostName = host;
     useNetworkd = lib.mkDefault true;
+    nameservers = [ "127.0.0.1" ];
     nftables.enable = true;
     stevenblack.enable = true;
     firewall.trustedInterfaces = [ config.services.tailscale.interfaceName ];
-
-    nameservers = [
-      "9.9.9.9#dns.quad9.net"
-      "149.112.112.112#dns.quad9.net"
-      "2620:fe::fe#dns.quad9.net"
-      "2620:fe::9#dns.quad9.net"
-    ];
   };
 
   services = {
-    resolved = {
+    resolved.enable = true;
+
+    coredns = {
       enable = true;
 
-      settings.Resolve = {
-        DNSOverTLS = "opportunistic";
-      };
+      config = ''
+        . {
+          bind 127.0.0.1
+          hosts {
+            reload 0
+            fallthrough
+          }
+          forward . tls://9.9.9.9 tls://149.112.112.112 {
+            tls_servername dns.quad9.net
+          }
+        }
+      '';
     };
 
     openssh = {
