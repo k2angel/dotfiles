@@ -218,6 +218,11 @@ in
     };
   };
 
+  programs.swaylock = {
+    enable = true;
+    settings.color = "000000";
+  };
+
   services = {
     sway-audio-idle.enable = true;
 

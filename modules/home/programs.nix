@@ -65,11 +65,6 @@
       };
     };
 
-    swaylock = {
-      enable = true;
-      settings.color = "000000";
-    };
-
     tealdeer = {
       enable = true;
       settings.updates.auto_update = true;
