@@ -24,6 +24,7 @@
 
     trusted-users = [
       "nixremote"
+      "@wheel"
     ];
   };
 
