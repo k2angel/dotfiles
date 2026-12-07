@@ -49,7 +49,6 @@
       opencode
       opencommit
       pipe-rename
-      razer-cli
       seeker
       slsk-batchdl
       tdl
@@ -57,6 +56,7 @@
     ]
     ++ lib.optionals (!isNixOS) [
       nix-serve-ng
+      razer-cli
       wireguard-tools
       yay
     ];

@@ -32,6 +32,7 @@
 
   features = {
     lanzaboote.enable = true;
+    razer.enable = true;
   };
 
   fileSystems =
@@ -83,11 +84,6 @@
       open = true;
       branch = "latest";
       powerManagement.enable = true;
-    };
-
-    openrazer = {
-      enable = true;
-      users = [ username ];
     };
   };
 
