@@ -14,7 +14,7 @@ inputs: {
         inputs.lanzaboote.nixosModules.lanzaboote
         inputs.home-manager.nixosModules.home-manager
         inputs.stylix.nixosModules.stylix
-        ../hosts/${host}
+        ../hosts/${host}/configuration.nix
         ../modules/system
         {
           home-manager = {
@@ -45,7 +45,7 @@ inputs: {
 
       modules = [
         inputs.stylix.homeModules.stylix
-        ../hosts/${host}
+        ../hosts/${host}/home.nix
         ../modules/home-manager
       ];
     };

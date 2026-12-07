@@ -7,6 +7,8 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./networking.nix
+    ./virtualisation.nix
   ];
 
   nixpkgs.config.allowUnfree = true;

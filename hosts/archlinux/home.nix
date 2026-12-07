@@ -7,6 +7,14 @@
 }:
 
 {
+  imports = [
+    ./fonts.nix
+    ./nixgl.nix
+    ./serviecs.nix
+    ./sway.nix
+    ./virtualization.nix
+  ];
+
   features = {
     vesktop.enable = true;
 
