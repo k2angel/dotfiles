@@ -8,10 +8,12 @@
 
 {
   imports = [
-    ./fonts.nix
-    ./nixgl.nix
     ./serviecs.nix
     ./sway.nix
+  ]
+  ++ lib.optionals (!isNixOS) [
+    ./fonts.nix
+    ./nixgl.nix
     ./virtualization.nix
   ];
 

@@ -3,8 +3,6 @@
 {
   imports = [
     ../archlinux/home.nix
-    ../archlinux/serviecs.nix
-    ../archlinux/sway.nix
   ];
 
   home.packages = with pkgs; [
