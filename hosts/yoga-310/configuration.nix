@@ -5,6 +5,10 @@
 }:
 
 {
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
   nix = {
     distributedBuilds = true;
 
