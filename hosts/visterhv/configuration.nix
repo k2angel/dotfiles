@@ -28,9 +28,6 @@
     ];
   };
 
-  services.xserver.videoDrivers = [ "nvidia" ];
-  programs.uwsm.waylandCompositors.sway.extraArgs = [ "--unsupported-gpu" ];
-
   features = {
     lanzaboote.enable = true;
   };
@@ -58,6 +55,9 @@
       size = 32 * 1024;
     }
   ];
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+  programs.uwsm.waylandCompositors.sway.extraArgs = [ "--unsupported-gpu" ];
 
   hardware = {
     graphics.enable = true;

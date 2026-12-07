@@ -39,11 +39,11 @@
     ];
   };
 
-  services.xserver.videoDrivers = [ "modesetting" ];
-
   features = {
     wireless.enable = true;
   };
+
+  services.xserver.videoDrivers = [ "modesetting" ];
 
   hardware.graphics = {
     enable = true;
