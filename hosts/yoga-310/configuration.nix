@@ -42,7 +42,6 @@
   services.xserver.videoDrivers = [ "modesetting" ];
 
   features = {
-    bluetooth.enable = true;
     wireless.enable = true;
   };
 

@@ -32,7 +32,6 @@
   programs.uwsm.waylandCompositors.sway.extraArgs = [ "--unsupported-gpu" ];
 
   features = {
-    bluetooth.enable = true;
     lanzaboote.enable = true;
   };
 
