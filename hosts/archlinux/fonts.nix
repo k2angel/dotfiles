@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -16,7 +16,7 @@
   fonts.fontconfig = {
     enable = true;
 
-    defaultFonts = {
+    defaultFonts = lib.mkForce {
       sansSerif = [
         "SF Pro"
         "Hiragino Sans"

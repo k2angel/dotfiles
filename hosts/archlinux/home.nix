@@ -1,63 +1,21 @@
-{
-  config,
-  lib,
-  pkgs,
-  isNixOS,
-  ...
-}:
+{ config, pkgs, ... }:
 
 {
   imports = [
-    ./serviecs.nix
-    ./sway.nix
-  ]
-  ++ lib.optionals (!isNixOS) [
+    ../visterhv/home.nix
     ./fonts.nix
     ./nixgl.nix
     ./virtualization.nix
   ];
 
-  features = {
-    vesktop.enable = true;
-
-    beets = {
-      enable = true;
-      directory = "/mnt/pirate/Music/Library";
-    };
-  };
-
-  programs = {
-    firefox.profiles.default.settings."browser.display.use_document_fonts" = 0;
-
-    retroarch = {
-      enable = true;
-
-      cores = {
-        np2kai.enable = true;
-      };
-    };
-  };
-
-  systemd.user.packages = lib.mkIf (!isNixOS) [
+  systemd.user.packages = [
     config.services.mako.package
   ];
 
-  home.packages =
-    with pkgs;
-    [
-      mcomix
-      opencode
-      opencommit
-      pipe-rename
-      seeker
-      slsk-batchdl
-      tdl
-      xnviewmp
-    ]
-    ++ lib.optionals (!isNixOS) [
-      nix-serve-ng
-      razer-cli
-      wireguard-tools
-      yay
-    ];
+  home.packages = with pkgs; [
+    nix-serve-ng
+    razer-cli
+    wireguard-tools
+    yay
+  ];
 }
