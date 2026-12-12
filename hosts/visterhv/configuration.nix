@@ -83,6 +83,7 @@
     nvidia = {
       open = true;
       branch = "latest";
+      nvidiaSettings = false;
       powerManagement.enable = true;
     };
   };
