@@ -144,6 +144,7 @@
     ffmpeg
     llama-cpp-cuda
     python3
+    umu-launcher
     wineWow64Packages.waylandFull
     winetricks
 
@@ -151,4 +152,8 @@
       exec ${pkgs.wineWow64Packages.waylandFull}/bin/wine "$@"
     '')
   ];
+
+  environment.variables = {
+    PROTONPATH = pkgs.proton-ge-bin.steamcompattool.outPath;
+  };
 }
