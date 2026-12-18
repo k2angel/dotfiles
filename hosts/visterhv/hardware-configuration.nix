@@ -71,7 +71,6 @@
       "uid=1000"
       "prealloc"
       "nofail"
-      "x-systemd.automount"
     ];
   };
 
