@@ -20,6 +20,7 @@ inputs: {
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+            backupFileExtension = "bak";
             extraSpecialArgs = args // {
               isNixOS = true;
             };
@@ -39,6 +40,7 @@ inputs: {
     args@{ host, ... }:
     inputs.home-manager.lib.homeManagerConfiguration {
       pkgs = inputs.nixpkgs.legacyPackages.${builtins.currentSystem};
+      backupFileExtension = "bak";
       extraSpecialArgs = args // {
         isNixOS = false;
       };
