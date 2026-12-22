@@ -15,7 +15,6 @@
     imv.enable = true;
     nix-index.enable = true;
     nix-index-database.comma.enable = true;
-    tmux.enable = true;
 
     aria2 = {
       enable = true;
@@ -67,6 +66,11 @@
     tealdeer = {
       enable = true;
       settings.updates.auto_update = true;
+    };
+
+    tmux = {
+      enable = true;
+      keyMode = "vi";
     };
 
     yt-dlp = {
