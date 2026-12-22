@@ -13,7 +13,6 @@
     bat.enable = true;
     btop.enable = true;
     imv.enable = true;
-    jqp.enable = true;
     nix-index.enable = true;
     nix-index-database.comma.enable = true;
     tmux.enable = true;
