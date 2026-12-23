@@ -15,6 +15,8 @@
     imv.enable = true;
     nix-index.enable = true;
     nix-index-database.comma.enable = true;
+    nix-search-tv.enable = true;
+    television.enable = true;
 
     aria2 = {
       enable = true;
