@@ -82,8 +82,12 @@
 
     nvidia = {
       open = true;
-      branch = "latest";
       powerManagement.enable = true;
+    };
+
+    openrazer = {
+      enable = true;
+      users = [ username ];
     };
   };
 
