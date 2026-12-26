@@ -16,6 +16,7 @@
       watcher = {
         image = "ghcr.io/k2angel/watcher";
         extraOptions = [ "--userns=keep-id" ];
+        environment.TZ = "Asia/Tokyo";
         podman.user = username;
 
         volumes = [
