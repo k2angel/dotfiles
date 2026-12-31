@@ -66,10 +66,9 @@
 
   fileSystems."/mnt/pirate" = {
     device = "/dev/disk/by-uuid/787EAE207EADD762";
-    fsType = "ntfs3";
+    fsType = "ntfs";
     options = [
       "uid=1000"
-      "prealloc"
       "nofail"
     ];
   };
