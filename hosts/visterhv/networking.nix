@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   username,
   ...
@@ -60,6 +61,70 @@
   };
 
   containers = {
+    jellyfin = {
+      privateNetwork = true;
+      hostAddress = "192.168.100.10";
+      localAddress = "192.168.100.11";
+
+      forwardPorts = [
+        { hostPort = 8096; }
+        { hostPort = 8920; }
+        {
+          protocol = "udp";
+          hostPort = 1900;
+        }
+        {
+          protocol = "udp";
+          hostPort = 7359;
+        }
+      ];
+
+      bindMounts = {
+        "/var/lib/jellyfin" = {
+          hostPath = "/var/lib/jellyfin";
+          isReadOnly = false;
+        };
+
+        "/var/cache/jellyfin" = {
+          hostPath = "/var/cache/jellyfin";
+          isReadOnly = false;
+        };
+
+        "/media" = {
+          hostPath = "/mnt/pirate/jellyfin";
+          isReadOnly = false;
+        };
+      };
+
+      specialArgs = {
+        hostUid = config.users.users.${username}.uid;
+      };
+
+      config =
+        {
+          config,
+          lib,
+          hostUid,
+          ...
+        }:
+        {
+          services = {
+            resolved.enable = true;
+
+            jellyfin = {
+              enable = true;
+              openFirewall = true;
+              group = "users";
+            };
+          };
+
+          users.users.jellyfin.uid = hostUid;
+
+          networking.useHostResolvConf = lib.mkForce false;
+          system.stateVersion = config.system.nixos.release;
+        };
+    };
+
     lms = {
       autoStart = true;
       privateNetwork = true;
@@ -133,19 +198,6 @@
           networking.useHostResolvConf = lib.mkForce false;
           system.stateVersion = config.system.nixos.release;
         };
-    };
-  };
-
-  services = {
-    jellyfin = {
-      enable = true;
-      user = username;
-    };
-  };
-
-  systemd.services = {
-    jellyfin = {
-      wantedBy = lib.mkForce [ ];
     };
   };
 }
